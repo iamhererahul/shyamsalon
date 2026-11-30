@@ -171,6 +171,11 @@ body {
   color: var(--color-white);
 }
 
+.hero-headline .hl-line {
+  display: block;
+  white-space: nowrap;
+}
+
 .hero-headline .rupee {
   font-family: var(--font-sans);
   font-weight: 600;
@@ -847,7 +852,7 @@ body {
   }
 
   .hero-headline {
-    font-size: 15px;
+    font-size: min(15px, 3.5vw);
     line-height: 1.35;
     font-weight: 200;
   }
