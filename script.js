@@ -267,6 +267,9 @@ function initVideoPlayer() {
 
   if (!container || !video) return;
 
+  // Google Sheets watch-time tracking
+  if (window.AIR) AIR.trackVideo(video, "VSL");
+
   // ===== VSL VIDEO SETTINGS =====
   // Paste your Mux Playback ID in place of YOUR_VSL_PLAYBACK_ID below.
   const streamUrl =
@@ -683,6 +686,7 @@ function initLeadCapture() {
     submitBtn.disabled = true;
 
     const leadData = {
+      leadId: window.AIR ? AIR.uid("L") : "L_" + Date.now(),
       name,
       phone,
       email,
@@ -701,15 +705,11 @@ function initLeadCapture() {
       console.warn("Storage error:", err);
     }
 
-    // Send to PHP backend endpoint if available
+    // Save to Google Sheet (queued + retried automatically if offline)
     try {
-      await fetch("capture-lead.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(leadData),
-      });
+      if (window.AIR) await AIR.saveLead(leadData);
     } catch (netErr) {
-      console.log("Local lead saved, server endpoint unavailable:", netErr);
+      console.log("Lead queued for retry:", netErr);
     }
 
     // Polished unlocking animation

@@ -249,164 +249,202 @@
       border-radius: 4px;
       font-family: monospace;
     }
+  
+    .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+    .tab { padding:8px 16px; border-radius:20px; background:rgba(255,255,255,.06); color:#ccc; border:1px solid var(--border-color); cursor:pointer; font-size:13px; font-weight:600; }
+    .tab.active { background:var(--gold-primary); color:#000; border-color:var(--gold-primary); }
+    .search { width:100%; max-width:320px; padding:10px 14px; border-radius:8px; border:1px solid var(--border-color); background:var(--card-dark); color:#fff; font-size:14px; margin-bottom:18px; }
+    .table-scroll { overflow-x:auto; }
+    .bar { height:6px; background:rgba(255,255,255,.1); border-radius:4px; min-width:70px; }
+    .bar > i { display:block; height:100%; border-radius:4px; background:var(--gold-primary); }
+    .login { max-width:380px; margin:12vh auto; text-align:center; }
+    .login input { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border-color); background:var(--card-dark); color:#fff; margin:16px 0; font-size:15px; }
+    .err { color:#ff6b6b; font-size:13px; margin-top:10px; min-height:18px; }
+    .yes { color:#00e567; font-weight:600; }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    
-    <!-- Top Navigation -->
+  <!-- Login -->
+  <div class="login" id="login">
+    <h1 style="font-family:var(--font-serif)">Dashboard Login</h1>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:6px">Enter the dashboard password you set in Code.gs</p>
+    <input type="password" id="key-input" placeholder="Password" autocomplete="current-password">
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="login()">Open Dashboard</button>
+    <div class="err" id="login-err"></div>
+  </div>
+
+  <div class="container" id="app" style="display:none">
     <div class="top-nav">
-      <div class="nav-brand">
-        <a href="index.html">
-          <img src="assets/logo_top.png" alt="ShyAm's Salon & Academy Logo">
-        </a>
-      </div>
-      <div class="nav-links">
-        <a href="index.html">&larr; Back to Landing Page</a>
-      </div>
+      <div class="nav-brand"><a href="index.html"><img src="assets/logo_top.png" alt="Logo"></a></div>
+      <div class="nav-links"><a href="index.html">&larr; Back to Landing Page</a></div>
     </div>
 
-    <!-- Header Section -->
     <div class="header-section">
       <div class="header-title">
-        <h1>Captured Leads Dashboard</h1>
-        <p>Live leads captured from the Hair Blueprint Program Opt-in Gate.</p>
+        <h1>Leads &amp; Video Analytics</h1>
+        <p id="updated">Live data from your Google Sheet.</p>
       </div>
-
       <div class="actions-bar">
-        <button type="button" class="btn btn-gold" onclick="exportToCSV()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Export to CSV / Excel
-        </button>
-        <button type="button" class="btn btn-danger" onclick="clearLeads()">
-          Clear Stored Leads
-        </button>
+        <button class="btn btn-dark" onclick="load()">&#8635; Refresh</button>
+        <a class="btn btn-dark" id="sheet-link" target="_blank" rel="noopener">Open Google Sheet</a>
+        <button class="btn btn-gold" onclick="exportCSV()">Export CSV</button>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
       </div>
     </div>
 
-    <!-- Stats Row -->
     <div class="stats-row">
-      <div class="stat-card">
-        <div class="label">Total Captured Leads</div>
-        <div class="val" id="total-count">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Storage Type</div>
-        <div class="val" style="font-size: 18px; color: #fff;">Browser Storage &amp; CSV</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Status</div>
-        <div class="val" style="font-size: 18px; color: #00e567;">● Active</div>
-      </div>
+      <div class="stat-card"><div class="label">Total Leads</div><div class="val" id="s-leads">0</div></div>
+      <div class="stat-card"><div class="label">Video Views</div><div class="val" id="s-views">0</div></div>
+      <div class="stat-card"><div class="label">Avg Watch Time (VSL)</div><div class="val" id="s-avg">0s</div></div>
+      <div class="stat-card"><div class="label">Completed VSL</div><div class="val" id="s-done">0</div></div>
     </div>
 
-    <!-- Leads Table -->
-    <div class="table-card">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Date &amp; Time</th>
-            <th>Name</th>
-            <th>WhatsApp / Phone</th>
-            <th>Email</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="leads-body">
-          <!-- Dynamic Content -->
-        </tbody>
-      </table>
+    <div class="tabs">
+      <button class="tab active" data-tab="leads">Leads</button>
+      <button class="tab" data-tab="users">Watch Time by User</button>
+      <button class="tab" data-tab="views">All Video Views</button>
     </div>
+    <input class="search" id="search" placeholder="Search name, phone, email...">
 
-    <!-- CSV Info -->
-    <div class="csv-path-info">
-      <div>
-        <strong>Local Server CSV:</strong>
-        <code>d:\server\htdocs\wurkifystartup\airevolution\leads.csv</code>
-      </div>
-      <div>
-        When hosted with PHP, leads are automatically written to <code>leads.csv</code>.
-      </div>
-    </div>
-
+    <div class="table-card"><div class="table-scroll">
+      <table><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+    </div></div>
   </div>
 
   <script>
-    function loadLeads() {
-      const leads = JSON.parse(localStorage.getItem('airevolution_leads') || '[]');
-      const tbody = document.getElementById('leads-body');
-      const countEl = document.getElementById('total-count');
-      countEl.textContent = leads.length;
-
-      if (leads.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6">
-              <div class="empty-state">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <h3>No Leads Captured In This Browser Yet</h3>
-                <p>Visit the landing page, fill the pop-up form, and your lead will appear here instantly!</p>
-              </div>
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = '';
-      // Show latest first
-      leads.slice().reverse().forEach((lead, idx) => {
-        const tr = document.createElement('tr');
-        const formattedDate = lead.timestamp ? new Date(lead.timestamp).toLocaleString() : 'N/A';
-        tr.innerHTML = `
-          <td>${leads.length - idx}</td>
-          <td>${formattedDate}</td>
-          <td><strong style="color: #fff;">${lead.name || 'Anonymous'}</strong></td>
-          <td><a href="tel:${lead.phone}" style="color: var(--gold-primary); text-decoration: none;">${lead.phone || ''}</a></td>
-          <td><a href="mailto:${lead.email}" style="color: #e0e0e0; text-decoration: none;">${lead.email || ''}</a></td>
-          <td><span class="badge-lead">Captured</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function exportToCSV() {
-      const leads = JSON.parse(localStorage.getItem('airevolution_leads') || '[]');
-      if (leads.length === 0) {
-        alert('No leads to export yet!');
-        return;
-      }
-
-      let csv = 'Timestamp,Full Name,Phone / WhatsApp,Email\n';
-      leads.forEach(l => {
-        const time = `"${l.timestamp || ''}"`;
-        const name = `"${(l.name || '').replace(/"/g, '""')}"`;
-        const phone = `"${(l.phone || '').replace(/"/g, '""')}"`;
-        const email = `"${(l.email || '').replace(/"/g, '""')}"`;
-        csv += `${time},${name},${phone},${email}\n`;
-      });
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', `leads_export_${new Date().toISOString().slice(0, 10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    function clearLeads() {
-      if (confirm('Are you sure you want to clear all leads saved in this browser?')) {
-        localStorage.removeItem('airevolution_leads');
-        loadLeads();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', loadLeads);
+    // Same Web App URL as config.js
   </script>
+  <script src="config.js"></script>
+  <script>
+    var KEY_STORE = 'air_dash_key';
+    var DATA = { leads: [], views: [] };
+    var tab = 'leads';
 
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fmt(sec) {
+      sec = Math.round(sec || 0);
+      var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      return (h ? h + 'h ' : '') + m + 'm ' + s + 's';
+    }
+    function getKey() { try { return sessionStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } }
+
+    function login() {
+      var k = document.getElementById('key-input').value;
+      try { sessionStorage.setItem(KEY_STORE, k); } catch (e) {}
+      load();
+    }
+    function logout() {
+      try { sessionStorage.removeItem(KEY_STORE); } catch (e) {}
+      location.reload();
+    }
+    document.getElementById('key-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+
+    function load() {
+      var url = (window.AIR_CONFIG || {}).SCRIPT_URL || '';
+      var err = document.getElementById('login-err');
+      if (!url || url.indexOf('PASTE_YOUR') !== -1) { err.textContent = 'Set SCRIPT_URL in config.js first.'; return; }
+      err.textContent = 'Loading...';
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ type: 'dashboard', key: getKey() })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { err.textContent = j.error === 'unauthorized' ? 'Wrong password.' : 'Error: ' + j.error; return; }
+        DATA = j;
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        document.getElementById('sheet-link').href = j.sheetUrl;
+        document.getElementById('updated').textContent = 'Live data from your Google Sheet · refreshed ' + new Date().toLocaleTimeString();
+        render();
+      }).catch(function () { err.textContent = 'Could not reach the Google Script. Check the URL and deployment access.'; });
+    }
+
+    function buildUsers() {
+      var map = {};
+      DATA.views.forEach(function (v) {
+        var key = (v['Email'] || v['Name'] || v['View ID']).toLowerCase();
+        var u = map[key] || (map[key] = { name: v['Name'], phone: v['Phone / WhatsApp'], email: v['Email'], vsl: 0, ty: 0, views: 0, pct: 0, done: false, last: '' });
+        var w = Number(v['Watch Time (sec)']) || 0;
+        if (v['Video'] === 'VSL') {
+          u.vsl += w; u.pct = Math.max(u.pct, Number(v['% Watched']) || 0);
+          if (v['Completed'] === 'Yes') u.done = true;
+        } else { u.ty += w; }
+        u.views++;
+        if (v['Last Updated'] > u.last) u.last = v['Last Updated'];
+      });
+      return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.last < a.last ? -1 : 1; });
+    }
+
+    function render() {
+      var vsl = DATA.views.filter(function (v) { return v['Video'] === 'VSL'; });
+      var totalW = vsl.reduce(function (a, v) { return a + (Number(v['Watch Time (sec)']) || 0); }, 0);
+      document.getElementById('s-leads').textContent = DATA.leads.length;
+      document.getElementById('s-views').textContent = DATA.views.length;
+      document.getElementById('s-avg').textContent = fmt(vsl.length ? totalW / vsl.length : 0);
+      document.getElementById('s-done').textContent = vsl.filter(function (v) { return v['Completed'] === 'Yes'; }).length;
+
+      var q = document.getElementById('search').value.toLowerCase();
+      var head = '', rows = '';
+      function hit(arr) { return !q || arr.join(' ').toLowerCase().indexOf(q) !== -1; }
+
+      if (tab === 'leads') {
+        head = '<tr><th>#</th><th>Date &amp; Time</th><th>Name</th><th>WhatsApp / Phone</th><th>Email</th><th>Source</th><th>Campaign</th></tr>';
+        var L = DATA.leads.slice().reverse();
+        L.forEach(function (l, i) {
+          if (!hit([l['Full Name'], l['Phone / WhatsApp'], l['Email']])) return;
+          rows += '<tr><td>' + (L.length - i) + '</td><td>' + esc(l['Date & Time']) + '</td><td><strong style="color:#fff">' + esc(l['Full Name']) +
+            '</strong></td><td><a href="tel:' + esc(l['Phone / WhatsApp']) + '" style="color:var(--gold-primary);text-decoration:none">' + esc(l['Phone / WhatsApp']) +
+            '</a></td><td><a href="mailto:' + esc(l['Email']) + '" style="color:#e0e0e0;text-decoration:none">' + esc(l['Email']) +
+            '</a></td><td>' + esc(l['Source']) + '</td><td>' + esc(l['Campaign']) + '</td></tr>';
+        });
+      } else if (tab === 'users') {
+        head = '<tr><th>Name</th><th>Phone</th><th>Email</th><th>VSL Watch Time</th><th>VSL Progress</th><th>Completed</th><th>Thank-You Video</th><th>Last Seen</th></tr>';
+        buildUsers().forEach(function (u) {
+          if (!hit([u.name, u.phone, u.email])) return;
+          rows += '<tr><td><strong style="color:#fff">' + esc(u.name) + '</strong></td><td>' + esc(u.phone) + '</td><td>' + esc(u.email) +
+            '</td><td><span class="badge-lead">' + fmt(u.vsl) + '</span></td><td><div class="bar"><i style="width:' + u.pct + '%"></i></div>' + u.pct +
+            '%</td><td>' + (u.done ? '<span class="yes">Yes</span>' : 'No') + '</td><td>' + (u.ty ? fmt(u.ty) : '-') + '</td><td>' + esc(u.last) + '</td></tr>';
+        });
+      } else {
+        head = '<tr><th>Last Updated</th><th>Video</th><th>Name</th><th>Email</th><th>Watch Time</th><th>Furthest</th><th>Length</th><th>% Watched</th><th>Completed</th></tr>';
+        DATA.views.slice().reverse().forEach(function (v) {
+          if (!hit([v['Name'], v['Phone / WhatsApp'], v['Email']])) return;
+          rows += '<tr><td>' + esc(v['Last Updated']) + '</td><td>' + esc(v['Video']) + '</td><td><strong style="color:#fff">' + esc(v['Name']) + '</strong></td><td>' + esc(v['Email']) +
+            '</td><td><span class="badge-lead">' + esc(v['Watch Time']) + '</span></td><td>' + fmt(v['Furthest Point (sec)']) + '</td><td>' + fmt(v['Video Length (sec)']) +
+            '</td><td>' + esc(v['% Watched']) + '%</td><td>' + (v['Completed'] === 'Yes' ? '<span class="yes">Yes</span>' : 'No') + '</td></tr>';
+        });
+      }
+      document.getElementById('thead').innerHTML = head;
+      document.getElementById('tbody').innerHTML = rows ||
+        '<tr><td colspan="9"><div class="empty-state"><h3>No data yet</h3><p>Entries appear here as soon as visitors opt in or watch the video.</p></div></td></tr>';
+    }
+
+    function exportCSV() {
+      var data = tab === 'leads' ? DATA.leads : DATA.views;
+      if (!data.length) { alert('Nothing to export yet.'); return; }
+      var cols = Object.keys(data[0]);
+      var csv = [cols.join(',')].concat(data.map(function (r) {
+        return cols.map(function (c) { return '"' + String(r[c]).replace(/"/g, '""') + '"'; }).join(',');
+      })).join('\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = (tab === 'leads' ? 'leads' : 'video_views') + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active'); tab = b.dataset.tab === 'users' ? 'users' : b.dataset.tab; render();
+      });
+    });
+    document.getElementById('search').addEventListener('input', render);
+    if (getKey()) load();
+  </script>
 </body>
 </html>

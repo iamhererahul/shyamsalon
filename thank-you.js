@@ -51,6 +51,9 @@ function initThankYouVideo() {
 
   if (!container || !video) return;
 
+  // Google Sheets watch-time tracking
+  if (window.AIR) AIR.trackVideo(video, "ThankYou");
+
   // ===== THANK-YOU VIDEO SETTINGS =====
   // Paste your Mux Playback ID in place of BlXX5fT01LV99UcVv6hUURrJz38amuJhHj00eGTtu00HiU below.
   const streamUrl =
