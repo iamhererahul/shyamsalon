@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointment Confirmed | The Hair Blueprint Program</title>
+
+    <meta
+      name="description"
+      content="Your 1-on-1 call is confirmed. Watch this important preparation video from Vivek Shyam before our call."
+    />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Google Fonts: PT Serif & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="thank-you.css" />
+  </head>
+  <body>
+    <!-- Ambient Dark Glow Background -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="dot-matrix-overlay" aria-hidden="true"></div>
+
+    <!-- Header Section -->
+    <header class="page-header" role="banner">
+      <a href="index.html" class="logo-link" aria-label="Go to Homepage">
+        <img
+          src="assets/logo_top.png"
+          alt="Hair Blueprint Logo"
+          class="brand-logo"
+          width="168"
+          height="42"
+        />
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="thankyou-main" id="main-content">
+      <!-- Hero Status Section -->
+      <section class="status-section">
+        <div class="status-badge" role="status">
+          <span class="status-pulse-dot" aria-hidden="true"></span>
+          <span class="status-text">CALL CONFIRMED • YOU'RE ALL SET!</span>
+        </div>
+
+        <h1 class="thankyou-headline">
+          Congratulations,
+          <span class="highlight-name" id="user-display-name">Partner</span>!
+          <span class="sub-headline">Your 1-on-1 Call is Locked In.</span>
+        </h1>
+
+        <p class="thankyou-subtext">
+          Please watch this brief <strong>58-second message</strong> from Vivek
+          Shyam. It contains vital instructions to prepare for your session.
+        </p>
+      </section>
+
+      <!-- Thank-You Video Presentation -->
+      <section class="video-section" aria-label="Confirmation Video Message">
+        <div class="video-container" id="thankyou-video-container">
+          <!-- Native Video Element -->
+          <video
+            class="video-element"
+            id="thankyou-video"
+            playsinline
+            preload="metadata"
+            poster="assets/thankyou_poster.webp"
+          >
+          </video>
+
+          <!-- Video Thumbnail Overlay -->
+          <img
+            src="assets/thankyou_poster.webp"
+            alt="Vivek Shyam Confirmation Video Thumbnail"
+            class="video-preview-img"
+            id="thankyou-preview-img"
+          />
+
+          <!-- Sound Waves Indicator Badge -->
+          <div
+            class="sound-waves-badge"
+            id="thankyou-sound-badge"
+            title="Audio Preview Indicator"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 10.2h2.4l4.1-3.6v10.8l-4.1-3.6H3.5z"
+                fill="#fff"
+                stroke="#fff"
+                stroke-width="1"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                class="wave"
+                d="M15 9.2a4 4 0 0 1 0 5.6"
+                stroke="#fff"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              ></path>
+              <path
+                class="wave"
+                d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"
+                stroke="#fff"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              ></path>
+              <path
+                class="wave"
+                d="M20.2 4.4a10.8 10.8 0 0 1 0 15.2"
+                stroke="#fff"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </div>
+
+          <!-- Center Big Play Button -->
+          <button
+            type="button"
+            class="big-play-btn"
+            id="thankyou-play-btn"
+            aria-label="Play confirmation video"
+          >
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M7 4.5v15l13-7.5z" fill="#fff"></path>
+            </svg>
+          </button>
+
+          <!-- Controls Bar -->
+          <div class="video-controls" id="thankyou-video-controls">
+            <!-- Play / Pause Button -->
+            <button
+              type="button"
+              class="control-btn"
+              id="play-pause-btn"
+              aria-label="Toggle play pause"
+            >
+              <svg
+                class="play-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="#ffffff"
+              >
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              <svg
+                class="pause-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="#ffffff"
+                style="display: none"
+              >
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+              </svg>
+            </button>
+
+            <!-- Time Display -->
+            <span class="time-display" id="time-display">0:00 / 0:58</span>
+
+            <!-- Spacer -->
+            <div class="controls-spacer"></div>
+
+            <!-- Sound / Volume Control with Popup Slider -->
+            <div class="volume-wrapper">
+              <div class="volume-slider-popup">
+                <input
+                  type="range"
+                  id="thankyou-volume-slider"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value="0.85"
+                  aria-label="Volume Slider"
+                />
+              </div>
+              <button
+                type="button"
+                class="control-btn"
+                id="thankyou-sound-btn"
+                aria-label="Toggle sound"
+              >
+                <svg
+                  class="volume-icon"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M3.2 9.4h3l4.8-4v13.2l-4.8-4h-3z"
+                    fill="#fff"
+                    stroke="#fff"
+                    stroke-width="1"
+                  ></path>
+                  <path d="M14.2 7.6a3 4.4 0 0 1 0 8.8"></path>
+                  <path d="M17.4 4.2a4.6 7.8 0 0 1 0 15.6"></path>
+                </svg>
+                <svg
+                  class="muted-icon"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="display: none"
+                >
+                  <path
+                    d="M3.2 9.4h3l4.8-4v13.2l-4.8-4h-3z"
+                    fill="#fff"
+                    stroke="#fff"
+                    stroke-width="1"
+                  ></path>
+                  <path d="M15 9.5l5 5M20 9.5l-5 5"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Fullscreen Button -->
+            <button
+              type="button"
+              class="control-btn"
+              id="thankyou-fs-btn"
+              aria-label="Toggle Fullscreen"
+            >
+              <svg
+                class="fs-icon"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="1.6"
+              >
+                <path
+                  d="M1.5 8.6V3.6h5M17.5 3.6h5v5M22.5 15.4v5h-5M6.5 20.4h-5v-5"
+                ></path>
+                <rect
+                  x="6.2"
+                  y="7.8"
+                  width="11.6"
+                  height="8.4"
+                  rx="1.4"
+                  stroke-width="1.8"
+                ></rect>
+              </svg>
+              <svg
+                class="exit-fs-icon"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="1.6"
+                style="display: none"
+              >
+                <path
+                  d="M6.5 3.6v5h-5M22.5 8.6h-5v-5M17.5 20.4v-5h5M1.5 15.4h5v5"
+                ></path>
+                <rect
+                  x="9"
+                  y="10.2"
+                  width="6"
+                  height="3.6"
+                  rx="0.8"
+                  stroke-width="1.8"
+                ></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next Steps Section -->
+      <section
+        class="instructions-section"
+        aria-label="Next Steps Instructions"
+      >
+        <h2 class="instructions-title">Next Steps</h2>
+
+        <div class="instructions-grid">
+          <div class="instruction-card">
+            <div class="card-icon">📋</div>
+            <div class="card-content">
+              <h3 class="card-heading">1. Application Review</h3>
+              <p class="card-desc">
+                We will review your application &amp; speak with you to see if
+                you get selected or rejected.
+              </p>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <div class="card-icon">👥</div>
+            <div class="card-content">
+              <h3 class="card-heading">2. Decision Makers</h3>
+              <p class="card-desc">
+                If selected, please attend the 1-on-1 call with your decision
+                making members.
+              </p>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <div class="card-icon">⏰</div>
+            <div class="card-content">
+              <h3 class="card-heading">3. Attendance Policy</h3>
+              <p class="card-desc">
+                If you miss the call, you will be blacklisted permanently.
+              </p>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <div class="card-icon">🎯</div>
+            <div class="card-content">
+              <h3 class="card-heading">4. Course Commitment</h3>
+              <p class="card-desc">
+                Please note, this course will need your time, funds &amp;
+                dedication. Please be ready with all 3.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Urgent WhatsApp Support Banner -->
+      <!-- <section class="support-section">
+      <div class="support-card">
+        <div class="support-info">
+          <h3 class="support-title">Have Questions Before the Call?</h3>
+          <p class="support-text">
+            Need to adjust details or ask questions regarding the Hair Blueprint Program? Message Vivek Shyam's team directly.
+          </p>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hello%20Vivek,%20I%20just%20scheduled%20my%20Hair%20Blueprint%20Program%20call." target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.43 0-2.83-.37-4.06-1.08l-.29-.17-3.02.79.81-2.94-.19-.3A8.2 8.2 0 0 1 3.8 11.91c0-4.54 3.69-8.24 8.25-8.24zm4.5 11.66c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.65.81-.8 0.98-.15.16-.3.18-.55.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+          </svg>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+    </section> -->
+
+      <!-- Return to Homepage Link -->
+      <div class="return-home-container">
+        <a href="index.html" class="return-link">
+          &larr; Back to Main Presentation
+        </a>
+      </div>
+    </main>
+
+    <!-- Dark Footer -->
+    <footer class="page-footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <img
+            src="assets/logo_top.png"
+            alt="ShyAm's Salon & Academy"
+            width="138"
+            height="34"
+          />
+        </div>
+        <p class="footer-copyright">
+          &copy; 2026 The Hair Blueprint Program. All rights reserved.
+        </p>
+        <div class="footer-links">
+          <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+          <span class="footer-sep">&bull;</span>
+          <a href="terms-conditions.html" class="footer-link"
+            >Terms &amp; Conditions</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+    <script src="thank-you.js"></script>
+  </body>
+</html>
