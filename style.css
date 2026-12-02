@@ -1248,3 +1248,201 @@ body.modal-active .main-wrapper {
   color: var(--color-gold-primary);
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   Opt-In Page Redesign (full-screen gate)
+   Overrides the earlier modal styles; form IDs/classes used by script.js
+   are unchanged.
+   ========================================================================== */
+.lead-modal-overlay {
+  display: block;
+  padding: 0;
+  overflow-y: auto;
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.modal-active .main-wrapper {
+  filter: none;
+  transform: none;
+}
+
+.optin-page {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 8px 22px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+.optin-header {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 22px;
+}
+
+.optin-logo {
+  width: 200px;
+  max-width: 70%;
+  height: auto;
+  display: block;
+}
+
+.optin-banner {
+  background: linear-gradient(90deg, #ffb433 0%, #ffd999 60%, #ffeacb 100%);
+  color: #000;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 14px 12px;
+  margin-bottom: 20px;
+}
+
+.optin-headline {
+  font-family: "PT Serif", Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #fff;
+  padding: 0 6px;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+
+.optin-guarantee {
+  font-family: "PT Serif", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  color: #ffc16a;
+  margin-bottom: 34px;
+}
+
+.optin-form {
+  gap: 14px;
+  padding: 0 18px;
+}
+
+.optin-form .form-input {
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  color: #111;
+  font-family: Arial, Helvetica, var(--font-sans), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.optin-form .form-input::placeholder {
+  color: #9a9a9a;
+  font-weight: 700;
+}
+
+.optin-form .form-input:focus {
+  background: #fff;
+  border-color: var(--color-gold-primary);
+  box-shadow: 0 0 0 3px rgba(255, 180, 51, 0.35);
+}
+
+.optin-form .modal-submit-btn {
+  height: 52px;
+  margin-top: 2px;
+  border-radius: 10px;
+  border: 1px solid #8a6a2f;
+  background: linear-gradient(110deg, #ffb433 0%, #ffd999 55%, #ffe4b0 100%);
+  font-family: Arial, Helvetica, var(--font-sans), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.optin-form .modal-submit-btn:hover {
+  box-shadow: 0 8px 24px rgba(255, 180, 51, 0.35);
+}
+
+.optin-footer {
+  margin-top: auto;
+  padding: 64px 0 28px;
+  text-align: left;
+}
+
+.optin-footer-brand {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 22px;
+  color: #fff;
+}
+
+.optin-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.optin-instagram {
+  color: #fff;
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.optin-instagram:hover {
+  color: var(--color-gold-primary);
+}
+
+.optin-disclaimer {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.optin-footer-line {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 14px 0 20px;
+}
+
+.optin-copy {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12px;
+}
+
+.optin-links {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.optin-links a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 4px;
+}
+
+.optin-links a:first-child {
+  margin-left: 0;
+}
+
+@media (min-width: 700px) {
+  .optin-page {
+    padding-top: 28px;
+  }
+  .optin-headline {
+    font-size: 26px;
+  }
+}
+
+/* Proper rupee glyph (PT Serif has no ₹) */
+.optin-rupee {
+  font-family: "Noto Serif", "Noto Sans", Arial, sans-serif;
+  font-weight: 400;
+}
