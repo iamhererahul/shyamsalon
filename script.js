@@ -777,11 +777,6 @@ function initCalendly() {
   }
 
   function openCalendly() {
-    const lead = getLatestLead();
-    const name = lead && lead.name ? lead.name : "";
-    const email = lead && lead.email ? lead.email : "";
-    const phone = lead && lead.phone ? lead.phone : "";
-
     // If official Calendly widget script is loaded, launch dark themed popup
     if (
       window.Calendly &&
@@ -789,13 +784,6 @@ function initCalendly() {
     ) {
       window.Calendly.initPopupWidget({
         url: CALENDLY_CONFIG.url,
-        prefill: {
-          name: name,
-          email: email,
-          customAnswers: {
-            a1: phone,
-          },
-        },
         pageSettings: {
           backgroundColor: CALENDLY_CONFIG.backgroundColor,
           hideEventTypeDetails: false,
@@ -805,15 +793,8 @@ function initCalendly() {
         },
       });
     } else {
-      // Direct tab fallback with prefilled query parameters
-      const params = new URLSearchParams();
-      if (name) params.set("name", name);
-      if (email) params.set("email", email);
-      if (phone) params.set("a1", phone);
-
-      const sep = CALENDLY_CONFIG.url.includes("?") ? "&" : "?";
-      const fullUrl = CALENDLY_CONFIG.url + sep + params.toString();
-      window.open(fullUrl, "_blank", "noopener,noreferrer");
+      // Direct tab fallback (no prefill)
+      window.open(CALENDLY_CONFIG.url, "_blank", "noopener,noreferrer");
     }
   }
 
