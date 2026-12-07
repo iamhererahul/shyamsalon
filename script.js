@@ -751,7 +751,7 @@ const CALENDLY_CONFIG = {
   // Update this to your active Calendly URL whenever ready:
   url: "https://calendly.com/vivek-shyam/consulting",
   thankYouUrl: "thank-you.html",
-  primaryColor: "e6a13b",
+  primaryColor: "d4202a",
   textColor: "ffffff",
   backgroundColor: "0a0a0c",
 };

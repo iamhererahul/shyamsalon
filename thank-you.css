@@ -1,16 +1,16 @@
 /* ==========================================================================
    Thank-You Confirmation Page Styles
-   Theme: Luxury Dark Minimalist with Metallic Gold Accents
+   Theme: Luxury Dark Minimalist with Red Accents
    ========================================================================== */
 
 :root {
-  --bg-dark: #070709;
+  --bg-dark: #050505;
   --bg-card: #0d0d12;
   --bg-card-hover: #13131a;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(230, 161, 59, 0.35);
-  --gold-primary: #e6a13b;
-  --gold-light: #ffd27d;
+  --border-gold: rgba(212, 32, 42, 0.35);
+  --gold-primary: #e02a33;
+  --gold-light: #ff6b72;
   --text-main: #f0f0f4;
   --text-muted: #9c9ca8;
   --text-dim: #6d6d78;
@@ -20,7 +20,7 @@
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-gold: 0 10px 40px -10px rgba(230, 161, 59, 0.25);
+  --shadow-gold: 0 10px 40px -10px rgba(212, 32, 42, 0.25);
   --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -49,7 +49,7 @@ body {
   transform: translateX(-50%);
   width: 1000px;
   height: 600px;
-  background: radial-gradient(circle, rgba(230, 161, 59, 0.08) 0%, rgba(6, 6, 8, 0) 70%);
+  background: radial-gradient(circle, rgba(212, 32, 42, 0.08) 0%, rgba(6, 6, 8, 0) 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -139,7 +139,7 @@ body {
 
 .highlight-name {
   color: var(--gold-light);
-  background: linear-gradient(135deg, #ffd27d 0%, #e6a13b 100%);
+  background: linear-gradient(135deg, #ff7a80 0%, #e02a33 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -178,7 +178,7 @@ body {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-gold);
-  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(230, 161, 59, 0.12);
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(212, 32, 42, 0.12);
 }
 
 .video-element {
@@ -237,20 +237,20 @@ body {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffd27d 0%, #e6a13b 100%);
+  background: linear-gradient(135deg, #ff7a80 0%, #e02a33 100%);
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding-left: 5px;
-  box-shadow: 0 10px 30px rgba(230, 161, 59, 0.4), 0 0 0 12px rgba(230, 161, 59, 0.15);
+  box-shadow: 0 10px 30px rgba(212, 32, 42, 0.4), 0 0 0 12px rgba(212, 32, 42, 0.15);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .big-play-btn:hover {
   transform: translate(-50%, -50%) scale(1.08);
-  box-shadow: 0 15px 40px rgba(230, 161, 59, 0.6), 0 0 0 18px rgba(230, 161, 59, 0.2);
+  box-shadow: 0 15px 40px rgba(212, 32, 42, 0.6), 0 0 0 18px rgba(212, 32, 42, 0.2);
 }
 
 /* Controls Bar */
@@ -345,7 +345,7 @@ body {
   border-radius: 50%;
   background: var(--gold-primary);
   cursor: pointer;
-  box-shadow: 0 0 6px rgba(230, 161, 59, 0.5);
+  box-shadow: 0 0 6px rgba(212, 32, 42, 0.5);
 }
 
 /* Instructions Section */
@@ -380,7 +380,7 @@ body {
 
 .instruction-card:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(230, 161, 59, 0.25);
+  border-color: rgba(212, 32, 42, 0.25);
   transform: translateY(-2px);
 }
 
@@ -416,7 +416,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: linear-gradient(135deg, rgba(230, 161, 59, 0.08) 0%, rgba(14, 14, 18, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(212, 32, 42, 0.08) 0%, rgba(14, 14, 18, 0.95) 100%);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-lg);
   padding: 26px 32px;
